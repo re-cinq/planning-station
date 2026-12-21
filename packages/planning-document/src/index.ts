@@ -31,6 +31,9 @@ export * from "./refine/section-hash.js";
 export * from "./refine/refine-proposal.js";
 export * from "./refine/proposal-preview.js";
 export * from "./refine/refine-inputs.js";
+export * from "./refine/answer-question.js";
+export { QuestionNotFoundError } from "./refine/question-not-found-error.js";
+export { QuestionSettledError } from "./refine/question-settled-error.js";
 export { planToMarkdown } from "./markdown/plan-to-markdown.js";
 export { markdownToOps } from "./markdown/markdown-to-ops.js";
 export {

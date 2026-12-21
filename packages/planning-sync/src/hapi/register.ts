@@ -11,6 +11,10 @@ import type { CollabAuthenticator } from "../ports/authenticator.js";
 import type { PlanStore } from "../ports/plan-store.js";
 import { createAgentWriter, type AgentWriter } from "../core/agent-writer.js";
 import {
+  createAnswerWriter,
+  type AnswerWriter,
+} from "../core/answer-writer.js";
+import {
   planningRoutes,
   type PlanningApi,
   type ServiceAuth,
@@ -29,6 +33,7 @@ export interface PlanningSyncOptions extends PlanLifecycleHooks {
 export interface PlanningSync {
   service: PlanningService;
   writer: AgentWriter;
+  answers: AnswerWriter;
   collab: Hocuspocus;
 }
 
@@ -47,7 +52,9 @@ export function registerPlanningSync(
   mountCollab({ listener: server.listener, collab, path: `${prefix}/collab` });
   server.ext("onPreStop", () => shutDown(collab));
 
-  return { service, writer, collab };
+  const answers = createAnswerWriter({ service, collab });
+
+  return { service, writer, answers, collab };
 }
 
 function routesFor(

@@ -326,6 +326,32 @@ POST /api/plans/:id/agent-edits
 { "actor": "planning-agent", "ops": [ … ], "base": { "slot": "scope", "hash": "3f9a1c07b2e4d" } }
 ```
 
+## Scenario: a person answers a question outside the editor
+
+Someone working in a chat client, not in the browser, can still settle what the
+agent asked. `registerPlanningSync` hands you `answers` beside `writer`:
+
+```ts
+const { answers } = registerPlanningSync(server, options);
+
+await answers.answerQuestion({
+  planId,
+  questionId: "q-tax",
+  text: "Only the EU",
+  person: { id: "ana", name: "Ana", role: "write" },
+});
+```
+
+The answer lands under its question as if Ana had typed it there, and the
+version it makes is hers. There is no route for this and no agent op: the
+library cannot tell a person from an agent, so check who is calling before you
+call it. It resolves to the stored plan with the answer in it. It throws
+`QuestionSettledError` when the question already has its answer,
+`QuestionNotFoundError` and `EmptyAnswerError` (all three from
+`@re-cinq/planning-document`), `PlanApprovedError` for an approved plan,
+`CollabDeniedError` for someone who may only read, and `AnswerNotStoredError`
+when your store did not take the answer.
+
 ## Scenario: approval, and what comes after
 
 ```ts
