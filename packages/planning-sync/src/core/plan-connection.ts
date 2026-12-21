@@ -20,16 +20,14 @@ export async function openPlanConnection(
   );
 }
 
-/** Runs the work on a connection opened for it alone, and closes that connection whether or not the work succeeded. */
-export async function transactAndClose<Result>(
-  connection: PlanConnection,
-  work: (document: Document) => Result,
-): Promise<Result> {
-  try {
-    return await transactOn(connection, work);
-  } finally {
-    await connection.disconnect();
-  }
+/** Stores what others wrote and the debounce still holds back, under their own names: closing a connection stores the whole document under the name it was opened for. */
+export async function storePending(
+  collab: Hocuspocus,
+  meta: PlanMeta,
+): Promise<void> {
+  const name = docName({ repo: meta.repo, planId: meta.id });
+
+  await collab.debouncer.executeNow(`onStoreDocument-${name}`);
 }
 
 /** Runs the work in one transaction on the live document and answers what it returned. */

@@ -45,10 +45,13 @@ The sync library is the plan's server side, registered inside the host's own hap
 
 ## Answers from outside the editor
 
-- The host can answer a question for a person who is not in the editor, through `answers.answerQuestion` and no route, since only the host can tell a person from an agent: the answer goes into the live document, and the next refine finds the question settled ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L70)).
-- The version the answer makes is the person's, not the agent's; the answer block itself carries no name, as one written in the editor carries none ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L79)).
-- Two answers sent at once leave one answer: the later one is refused with QuestionSettledError ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L89)).
-- An approved plan is read-only here as it is in the editor, so an answer to it is refused with PlanApprovedError ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L105)).
+- The host can answer a question for a person who is not in the editor, through `answers.answerQuestion` and no route, since only the host can tell a person from an agent: the answer goes into the live document, and the next refine finds the question settled ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L76)).
+- The version the answer makes is the person's, not the agent's; the answer block itself carries no name, as one written in the editor carries none ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L85)).
+- What others wrote and the debounce still held back is stored before the answer, under their own names, even when the answer is then refused. Answers two people send within the same moment may still share one version, under the name of the first ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L125)).
+- The host is answered with the plan as it is stored, at the version that holds the answer; when its store did not take the answer it is told so with AnswerNotStoredError, never that the answer is saved ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L119), [validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L155)).
+- A person who may only read the plan cannot answer: CollabDeniedError ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L147)).
+- Two answers sent at once leave one answer: the later one is refused with QuestionSettledError ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L95)).
+- An approved plan is read-only here as it is in the editor, so an answer to it is refused with PlanApprovedError ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L111)).
 
 ## Routes
 

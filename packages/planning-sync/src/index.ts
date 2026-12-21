@@ -27,6 +27,7 @@ export {
   type AnswerRequest,
   type AnswerWriter,
 } from "./core/answer-writer.js";
+export { AnswerNotStoredError } from "./core/answer-not-stored-error.js";
 export { PlanNotFoundError } from "./core/errors.js";
 export { SectionNotRemovableError } from "./core/section-not-removable-error.js";
 export {

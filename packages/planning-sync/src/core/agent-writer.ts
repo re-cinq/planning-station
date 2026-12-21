@@ -33,11 +33,7 @@ import {
   type EditingRequest,
   type PresenceRequest,
 } from "./agent-presence.js";
-import {
-  openPlanConnection,
-  transactAndClose,
-  transactOn,
-} from "./plan-connection.js";
+import { openPlanConnection, transactOn } from "./plan-connection.js";
 import { SectionNotRemovableError } from "./section-not-removable-error.js";
 import type { PlanningService } from "./planning-service.js";
 
@@ -260,5 +256,11 @@ async function inDocument<Result>(
   meta: PlanMeta,
   work: (document: Document) => Result,
 ): Promise<Result> {
-  return transactAndClose(await openPlanConnection(options.collab, meta), work);
+  const connection = await openPlanConnection(options.collab, meta);
+
+  try {
+    return await transactOn(connection, work);
+  } finally {
+    await connection.disconnect();
+  }
 }

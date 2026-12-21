@@ -345,9 +345,12 @@ await answers.answerQuestion({
 The answer lands under its question as if Ana had typed it there, and the
 version it makes is hers. There is no route for this and no agent op: the
 library cannot tell a person from an agent, so check who is calling before you
-call it. It throws `QuestionSettledError` when the question already has its
-answer, `QuestionNotFoundError` and `EmptyAnswerError` (all three from
-`@re-cinq/planning-document`), and `PlanApprovedError` for an approved plan.
+call it. It resolves to the stored plan with the answer in it. It throws
+`QuestionSettledError` when the question already has its answer,
+`QuestionNotFoundError` and `EmptyAnswerError` (all three from
+`@re-cinq/planning-document`), `PlanApprovedError` for an approved plan,
+`CollabDeniedError` for someone who may only read, and `AnswerNotStoredError`
+when your store did not take the answer.
 
 ## Scenario: approval, and what comes after
 
