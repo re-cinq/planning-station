@@ -43,6 +43,13 @@ The sync library is the plan's server side, registered inside the host's own hap
 - While the agent is present on a plan it holds one connection to the document: its writes go through that connection and the store's debounce folds them into one version, instead of one version per op ([validated by writes one version for three ops made while presence is open](../../packages/planning-sync/src/core/agent-writer.test.ts#L210)).
 - Opening the agent's presence sets an awareness state on the plan's document — its name and color, and the section it edits, none at first — so every client lists it beside the people on the plan; closing it clears the state and releases the connection ([validated by broadcasts the agent's name and color when it opens presence on the plan](../../packages/planning-sync/src/core/agent-writer.test.ts#L234)).
 
+## Answers from outside the editor
+
+- The host can answer a question for a person who is not in the editor, through `answers.answerQuestion` and no route, since only the host can tell a person from an agent: the answer goes into the live document, and the next refine finds the question settled ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L70)).
+- The version the answer makes is the person's, not the agent's; the answer block itself carries no name, as one written in the editor carries none ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L79)).
+- Two answers sent at once leave one answer: the later one is refused with QuestionSettledError ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L89)).
+- An approved plan is read-only here as it is in the editor, so an answer to it is refused with PlanApprovedError ([validated by](../../packages/planning-sync/src/core/answer-writer.test.ts#L105)).
+
 ## Routes
 
 - Creating a plan answers 201 with its document name, and reading one answers its sections and version ([validated by](../../packages/planning-sync/src/hapi/routes.test.ts#L79), [validated by](../../packages/planning-sync/src/hapi/routes.test.ts#L88)).
