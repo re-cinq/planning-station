@@ -3,6 +3,7 @@ import type { Hocuspocus } from "@hocuspocus/server";
 import { docName } from "@re-cinq/planning-document";
 
 import type { AgentWriter } from "../core/agent-writer.js";
+import type { AnswerWriter } from "../core/answer-writer.js";
 import type {
   PlanLifecycleHooks,
   PlanningService,
@@ -18,6 +19,7 @@ export interface TestServer {
   wsUrl: string;
   service: PlanningService;
   writer: AgentWriter;
+  answers: AnswerWriter;
   store: PlanStore;
   collab: Hocuspocus;
   close(): Promise<void>;
