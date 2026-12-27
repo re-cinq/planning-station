@@ -206,6 +206,7 @@ export default tseslint.config(
     rules: {
       "max-lines-per-function": "off",
       "re-lint/require-spec-link": ["error", { roots: SPEC_ROOTS }],
+      "re-lint/no-test-timeout-override": "error",
       "id-length": [
         "error",
         { min: 3, exceptions: [...ID_EXCEPTIONS, "op", "at", "on"] },
